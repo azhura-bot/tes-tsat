@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Internet Voucher — Pertamina (Desain 1: Maritim)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green-900:#0b3d2e;
+    --green-800:#0e4a38;
+    --green-700:#116048;
+    --green-500:#1b8a5f;
+    --green-icon:#17805a;
+    --navy:#173a4e;
+    --orange:#f26a21;
+    --red:#e02b2b;
+    --gold:#e8b93c;
+    --ink:#12333f;
+    --muted:#5c6f77;
+    --card-w:640px;
+    --band-h:23%;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{width:100%;overflow-x:hidden;}
+  body{
+    min-height:100vh;
+    width:100%;
+    display:flex;
+    justify-content:center;
+    background:
+      radial-gradient(circle at top left, rgba(27,138,95,.14), transparent 32%),
+      linear-gradient(180deg, #f6f8f8 0%, #e7ecee 100%);
+    font-family:'Poppins',sans-serif;
+    padding:clamp(14px,3vw,34px);
+  }
+
+  /* ============ TOP-LEVEL RESPONSIVE LAYOUT ============ */
+  .layout{
+    width:100%;
+    max-width:1360px;
+    display:grid;
+    grid-template-columns:minmax(280px,360px) minmax(0,1fr);
+    align-items:start;
+    gap:clamp(16px,2.4vw,28px);
+  }
+  .editor-panel{display:flex;flex-direction:column;gap:18px;min-width:0;}
+  .preview-panel{
+    min-width:0;
+    display:flex;
+    justify-content:center;
+    position:sticky;
+    top:clamp(14px,3vw,24px);
+  }
+  @media (max-width:900px){
+    .layout{grid-template-columns:1fr;}
+    .preview-panel{position:static;order:-1;}
+  }
+
+  .page-title h1{
+    margin:0;
+    font-family:'Montserrat',sans-serif;
+    font-size:clamp(19px,2.4vw,26px);
+    line-height:1.15;
+    color:var(--ink);
+  }
+  .page-title p{
+    margin-top:6px;
+    color:#61737a;
+    font-size:13.5px;
+  }
+
+  /* ============ CARD ============ */
+  .card{
+    position:relative;
+    width:100%;
+    max-width:var(--card-w);
+    aspect-ratio: 570/380;
+    container-type:size;
+    border-radius:30px;
+    overflow:hidden;
+    background:#fff;
+    box-shadow:0 30px 60px -20px rgba(11,61,46,.45), 0 10px 24px rgba(0,0,0,.12);
+  }
+
+  /* ============ SCENE (sky, sea, ship) ============ */
+  .scene{position:absolute;inset:0;}
+  .scene-image{
+    position:absolute;
+    inset:0px;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center center;
+  }
+  .fade{
+    position:absolute;inset:0;
+    background:
+      linear-gradient(100deg,
+        #ffffff 0%, #ffffff 40%,
+        rgba(255,255,255,.94) 47%,
+        rgba(255,255,255,.55) 56%,
+        rgba(255,255,255,0) 66%);
+  }
+
+  /* ============ CONTENT ============ */
+  .content{
+    position:absolute;
+    top:0;left:0;right:0;
+    bottom:var(--band-h);
+    padding:4cqh 5cqw 3cqh 5cqw;
+    display:flex;flex-direction:column;
+    justify-content:space-between;
+    overflow:visible;
+    z-index:5;
+  }
+  .header-group{flex:none;}
+
+  .header-group h1{padding-top:15px;}
+
+  /* logos */
+  .logos{display:flex;gap:clamp(6px,1.49cqw,14px);align-items:center;flex:none;}
+  .logo{
+    display:flex;align-items:center;gap:8px;
+    background:#fff;border-radius:10px;
+    padding:clamp(3px,.74cqh,6px) clamp(7px,1.28cqw,12px);
+    box-shadow:0 3px 10px rgba(16,42,67,.14);
+  }
+  .logo img{width:clamp(14px,2.77cqw,26px);height:clamp(12px,2.34cqw,22px);flex:none;object-fit:contain;}
+  .logo .txt{line-height:1.05;min-width:0;}
+  .logo .txt b{
+    display:block;font-family:'Montserrat',sans-serif;
+    font-weight:900;font-size:clamp(7px,1.38cqw,13px);color:#123a63;letter-spacing:.2px;
+    white-space:nowrap;
+  }
+  .logo .txt span{
+    display:block;font-family:'Montserrat',sans-serif;
+    font-weight:700;font-size:clamp(4px,.77cqw,7.2px);letter-spacing:clamp(.4px,.12cqw,1.1px);text-transform:uppercase;
+    white-space:nowrap;
+  }
+  .logo.pn .txt span{color:#1b8a5f;}
+  .logo.pis .txt span{color:#e02b2b;}
+
+  /* headline */
+  .content h1{
+    max-width:52%;
+    margin-top:2cqh;
+    font-family:'Montserrat',sans-serif;
+    font-weight:900;
+    font-size:clamp(20px,4.9cqw,46px);
+    letter-spacing:.5px;
+    color:var(--navy);
+    line-height:.98;
+    flex:none;
+    overflow:hidden;
+    display:-webkit-box;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+  }
+  .content h1 .v{color:var(--orange);}
+  .tagline{
+    max-width:48%;
+    margin-top:1cqh;
+    font-size:clamp(8px,1.44cqw,13.5px);
+    font-weight:500;
+    color:#33525e;
+    flex:none;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+
+  /* voucher code */
+  .code-wrap{margin-top:0;width:50%;min-width:0;flex:none;}
+  .code-label{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--green-800);
+    color:#fff;
+    font-family:'Montserrat',sans-serif;
+    font-weight:800;font-size:clamp(7px,1.22cqw,11.5px);letter-spacing:clamp(.7px,.17cqw,1.6px);
+    padding:clamp(4px,.85cqh,7px) clamp(10px,1.91cqw,18px) clamp(3px,.74cqh,6px);
+    border-radius:12px 12px 0 0;
+    white-space:nowrap;
+  }
+  .code-box{
+    background:#fff;
+    border:1.5px solid #dfe7e4;
+    border-radius:0 14px 14px 14px;
+    padding:clamp(6px,1.38cqh,11px) clamp(10px,1.91cqw,18px);
+    font-family:'Poppins',sans-serif;
+    font-weight:500;
+    font-size:clamp(12px,2.55cqw,24px);
+    color:#1c2b33;
+    text-align:center;
+    letter-spacing:.5px;
+    box-shadow:0 8px 18px rgba(14,74,56,.10);
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+
+  /* detail rows */
+  .details{margin-top:0;width:54%;min-width:0;list-style:none;flex:none;}
+  .details li{
+    display:flex;align-items:center;gap:10px;
+    padding:clamp(2px,.7cqh,5px) 0;
+    min-width:0;
+  }
+  .details li + li{border-top:1.5px dotted #b9c8c3;}
+  .d-icon{
+    flex:none;width:clamp(13px,2.4cqh,22px);height:clamp(13px,2.4cqh,22px);border-radius:clamp(4px,.7cqh,7px);
+    background:var(--green-icon);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .d-icon svg{width:clamp(8px,1.4cqh,13px);height:clamp(8px,1.4cqh,13px);}
+  .d-label{
+    font-family:'Montserrat',sans-serif;
+    font-weight:800;font-size:clamp(7px,2.1cqh,11px);letter-spacing:clamp(.2px,.06cqw,.6px);
+    color:#173a30;width:clamp(38px,6.81cqw,64px);flex:none;
+  }
+  .d-colon{color:#173a30;font-weight:700;font-size:clamp(7px,2.1cqh,11px);flex:none;}
+  .d-value{
+    font-size:clamp(7px,2.2cqh,11.5px);font-weight:500;color:#25423a;
+    min-width:0;flex:1;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+
+  /* ============ FOOTER BAND ============ */
+  .band{
+    position:absolute;left:0;right:0;bottom:0;
+    height:var(--band-h);
+    overflow:hidden;
+    z-index:4;
+  }
+  .band .shape{position:absolute;inset:0;width:100%;height:100%;}
+  .band-gold{fill:var(--gold);}
+  .band-mid{fill:var(--green-500);}
+  .band-dark{fill:var(--green-800);}
+  .band-content{
+    position:absolute;inset:0;
+    display:flex;align-items:center;justify-content:space-between;
+    gap:clamp(8px,1.7cqw,16px);
+    padding:1.6cqh 4.5cqw 0 5cqw;
+    overflow:hidden;
+  }
+  .portal{
+    display:flex;align-items:center;gap:10px;
+    max-width:43%;
+    min-width:0;
+    background:#fff;border-radius:999px;
+    padding:clamp(4px,.96cqh,7px) clamp(10px,2.13cqw,20px) clamp(4px,.96cqh,7px) clamp(6px,1.06cqw,10px);
+    box-shadow:0 6px 16px rgba(0,0,0,.18);
+  }
+  .portal .globe{
+    flex:none;width:clamp(18px,3.19cqw,30px);height:clamp(18px,3.19cqw,30px);border-radius:50%;
+    background:var(--green-800);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .portal .globe svg{width:clamp(10px,1.81cqw,17px);height:clamp(10px,1.81cqw,17px);}
+  .portal .ptxt{line-height:1.25;min-width:0;flex:1;}
+  .portal .ptxt small{display:block;font-size:clamp(6px,1.17cqw,11px);font-weight:500;color:#2c4a41;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .portal .ptxt a{
+    display:block;
+    font-family:'Montserrat',sans-serif;
+    font-weight:800;font-size:clamp(7px,1.44cqw,13.5px);color:var(--red);
+    text-decoration:none;letter-spacing:.2px;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+
+  .features{display:flex;align-items:center;justify-content:flex-end;min-width:0;max-width:54%;overflow:hidden;}
+  .feature{
+    display:flex;flex-direction:column;align-items:center;gap:6px;
+    min-width:0;
+    padding:0 clamp(5px,1.35cqw,18px);text-align:center;
+  }
+  .feature + .feature{border-left:1px solid rgba(255,255,255,.35);}
+  .feature svg{width:clamp(14px,2.77cqw,26px);height:clamp(14px,2.77cqw,26px);flex:none;}
+  .feature span{
+    color:#fff;font-size:clamp(5px,1.01cqw,9.5px);font-weight:600;line-height:1.3;
+    max-width:clamp(46px,9.15cqw,86px);
+    overflow:hidden;
+    display:-webkit-box;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+  }
+
+  @container (max-width: 560px){
+    .content{padding:3.2cqh 5cqw 2.4cqh 5cqw;}
+    .content h1{max-width:54%;margin-top:1.3cqh;font-size:clamp(15px,4.45cqw,24px);line-height:.95;}
+    .tagline{margin-top:.6cqh;font-size:clamp(6px,1.26cqw,8px);}
+    .code-wrap{width:48%;}
+    .code-label{padding:2cqh 8px 1.6cqh;border-radius:8px 8px 0 0;}
+    .code-box{padding:1.8cqh 9px;border-radius:0 10px 10px 10px;font-size:clamp(10px,2.9cqw,16px);}
+    .details{width:52%;}
+    .details li{gap:5px;padding:1.2cqh 0;}
+    .details li + li{border-top-width:1px;}
+    .d-icon{width:13px;height:13px;border-radius:4px;}
+    .d-icon svg{width:8px;height:8px;}
+    .d-label{width:33px;font-size:6px;letter-spacing:.2px;}
+    .d-colon,.d-value{font-size:6px;}
+    .band-content{padding-top:2cqh;}
+    .feature{gap:3px;}
+  }
+
+  /* ============ EDITOR PANEL ============ */
+  .editor{
+    width:100%;
+    background:#fff;
+    border:1px solid #dbe2e4;
+    border-radius:18px;
+    padding:18px;
+    box-shadow:0 14px 34px rgba(18,51,63,.08);
+  }
+  .editor-head{display:flex;flex-direction:column;gap:12px;margin-bottom:14px;}
+  .editor-head h2{
+    margin:0;
+    font-family:'Montserrat',sans-serif;
+    font-size:16px;
+    color:var(--ink);
+  }
+  .editor-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+  .reference-link{
+    display:inline-flex;align-items:center;justify-content:center;
+    flex:1;min-height:36px;padding:0 12px;
+    border:1px solid #cbd7da;border-radius:10px;
+    color:var(--ink);font-size:13px;font-weight:700;
+    text-decoration:none;background:#fff;
+  }
+  .editor-grid{display:flex;flex-direction:column;gap:14px;}
+  .field{display:flex;flex-direction:column;gap:6px;}
+  .field label{font-size:12px;font-weight:700;color:#4e626a;}
+  .field input{
+    width:100%;border:1px solid #ccd7da;border-radius:10px;
+    padding:10px 12px;font:inherit;font-size:14px;color:var(--ink);background:#fff;
+  }
+  .print-button{
+    flex:1;border:1px solid #cbd7da;border-radius:10px;
+    background:var(--green-800);color:#fff;
+    min-height:38px;padding:0 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;
+  }
+
+  #printPages{display:none;}
+  .a4-page{width:210mm;min-height:297mm;max-width:100%;padding:5mm 6mm;background:#fff;border:1px solid #d8e0e3;box-shadow:0 10px 30px rgba(18,51,63,.12);}
+  .print-grid{display:grid;grid-template-columns:repeat(2, 300px);grid-auto-rows:204px;justify-content:center;align-content:start;gap:12px 18px;}
+  .print-slot{width:300px;height:204px;overflow:hidden;}
+  .print-slot .card{width:940px;max-width:none;aspect-ratio:570/380;transform:scale(.31915);transform-origin:top left;border-radius:18px;box-shadow:none;}
+
+  @media print{
+    @page{size:A4 portrait;margin:0;}
+    body{display:block;min-height:auto;padding:0;background:#fff;}
+    .no-print{display:none !important;}
+    #printPages{display:block;}
+    .a4-page{width:210mm;min-height:297mm;padding:5mm 6mm;border:0;box-shadow:none;break-after:page;page-break-after:always;}
+    .a4-page:last-child{break-after:auto;page-break-after:auto;}
+  }
+</style>
+</head>
+<body
+  data-print-total="20"
+  data-cards-per-page="10"
+  data-clone-target=".card"
+  data-print-buttons="#printButton"
+>
+
+<div class="layout">
+  <div class="editor-panel no-print">
+    <div class="page-title">
+      <h1>Editor Voucher Internet</h1>
+      <p>Atur link portal dan gambar voucher, lalu cetak kartu saat desain sudah siap.</p>
+    </div>
+
+    <form class="editor" id="voucherEditor">
+      <div class="editor-head">
+        <h2>Pengaturan Voucher</h2>
+        <div class="editor-actions">
+          <a class="reference-link" href="desain-2.html">Desain 2</a>
+          <a class="reference-link" href="desain-3.html">Desain 3</a>
+          <button class="print-button" type="button" id="printButton">Cetak</button>
+        </div>
+      </div>
+      <div class="editor-grid">
+        <div class="field">
+          <label for="portalUrl">Link Portal</label>
+          <input id="portalUrl" type="url" value="http://lp.mangosphere.com">
+        </div>
+        <div class="field">
+          <label for="sceneImage">Gambar Voucher</label>
+          <input id="sceneImage" type="file" accept="image/*">
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div class="preview-panel no-print">
+    <div class="card">
+      <div class="scene">
+        <img class="scene-image" id="sceneImagePreview" src="image.png" alt="Gambar voucher">
+      </div>
+      <div class="fade"></div>
+
+      <div class="content">
+        <div class="header-group">
+          <div class="logos">
+            <div class="logo pn">
+              <img src="pertamina.png" alt="Logo Pertamina">
+              <div class="txt"><b>PERTAMINA</b><span>Patra Niaga</span></div>
+            </div>
+            <div class="logo pis">
+              <img src="pertamina.png" alt="Logo Pertamina">
+              <div class="txt"><b>PERTAMINA</b><span>International Shipping</span></div>
+            </div>
+          </div>
+
+          <h1>INTERNET <span class="v">VOUCHER</span></h1>
+          <p class="tagline">Akses internet stabil di laut</p>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-label">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+              <rect x="1" y="4" width="14" height="9" rx="2" stroke="#fff" stroke-width="1.6"/>
+              <path d="M5 4 V2.8 A1.6 1.6 0 0 1 6.6 1.2 h2.8 A1.6 1.6 0 0 1 11 2.8 V4" stroke="#fff" stroke-width="1.6"/>
+            </svg>
+            VOUCHER CODE
+          </div>
+          <div class="code-box">ficklegrain</div>
+        </div>
+
+        <ul class="details">
+          <li>
+            <div class="d-icon">
+              <svg viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="12" height="12" rx="3" stroke="#fff" stroke-width="1.6"/><path d="M5.5 8.2 L7.3 10 L10.8 6.2" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <span class="d-label">PAKET</span><span class="d-colon">:</span>
+            <span class="d-value">guest 5 GB / 30 hari</span>
+          </li>
+          <li>
+            <div class="d-icon">
+              <svg viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="11" rx="2" stroke="#fff" stroke-width="1.6"/><path d="M2 6.5 h12 M5.5 1.5 v3 M10.5 1.5 v3" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </div>
+            <span class="d-label">STATUS</span><span class="d-colon">:</span>
+            <span class="d-value">Baru</span>
+          </li>
+          <li>
+            <div class="d-icon">
+              <svg viewBox="0 0 16 16" fill="none"><path d="M2.5 6 C6 3 10 3 13.5 6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M4.6 9 C7 7 9 7 11.4 9" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="12" r="1.4" fill="#fff"/></svg>
+            </div>
+            <span class="d-label">SSID</span><span class="d-colon">:</span>
+            <span class="d-value">P_EnergizingYou</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="band">
+        <svg class="shape" viewBox="0 0 940 144" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path class="band-gold" d="M0 44 Q330 -8 620 22 Q810 42 940 8 V144 H0 Z"/>
+          <path class="band-mid" d="M0 52 Q330 2 620 30 Q810 50 940 16 V144 H0 Z"/>
+          <path class="band-dark" d="M0 60 Q330 12 620 38 Q812 58 940 24 V144 H0 Z"/>
+        </svg>
+        <div class="band-content">
+          <div class="portal">
+            <div class="globe">
+              <svg viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7.2" stroke="#fff" stroke-width="1.5"/><ellipse cx="9" cy="9" rx="3.2" ry="7.2" stroke="#fff" stroke-width="1.3"/><path d="M2 9 h14 M3.2 5.4 h11.6 M3.2 12.6 h11.6" stroke="#fff" stroke-width="1.3"/></svg>
+            </div>
+            <div class="ptxt">
+              <small>Gunakan voucher ini pada portal</small>
+              <a id="portalLinkPreview" href="http://lp.mangosphere.com">lp.mangosphere.com</a>
+            </div>
+          </div>
+
+          <div class="features">
+            <div class="feature">
+              <svg viewBox="0 0 26 26" fill="none"><path d="M13 21 L6 10 a8 8 0 0 1 14 0 Z" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path d="M13 21 v3 M9.5 24 h7" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M18 3.5 l3 3 M20 1.8 l3.6 3.6" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg>
+              <span>Koneksi Stabil di&nbsp;Laut</span>
+            </div>
+            <div class="feature">
+              <svg viewBox="0 0 26 26" fill="none"><path d="M13 2.5 L21.5 5.5 V12 c0 5.5 -3.7 9.5 -8.5 11.5 C8.2 21.5 4.5 17.5 4.5 12 V5.5 Z" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.5 12.5 l2.4 2.4 L17 9.8" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Aman &amp; Terpercaya</span>
+            </div>
+            <div class="feature">
+              <svg viewBox="0 0 26 26" fill="none"><circle cx="13" cy="13" r="10" stroke="#fff" stroke-width="1.6"/><ellipse cx="13" cy="13" rx="4.4" ry="10" stroke="#fff" stroke-width="1.4"/><path d="M3 13 h20 M4.6 8 h16.8 M4.6 18 h16.8" stroke="#fff" stroke-width="1.4"/></svg>
+              <span>Jangkauan Luas</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="printPages"></div>
+
+<script src="voucher-common.js"></script>
+
+</body>
+</html>
